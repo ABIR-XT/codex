@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aincrad Key Vault</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <button id="menuButton" class="menu-btn" aria-label="Open menu">☰</button>
+      <h1>Aincrad Key Vault</h1>
+    </header>
+
+    <nav id="sideMenu" class="side-menu" aria-label="Primary">
+      <button data-page="storage" class="nav-btn active">Key Storage</button>
+      <button data-page="manager" class="nav-btn">Key Manager</button>
+    </nav>
+
+    <main>
+      <section id="storagePage" class="page active">
+        <h2>Key Storage</h2>
+        <p class="hint">Uploaded keys appear here. Click <strong>Copy</strong> to copy a key.</p>
+        <div id="keysList" class="keys-list"></div>
+      </section>
+
+      <section id="managerPage" class="page">
+        <h2>Key Manager</h2>
+        <p class="hint">Add keys here. They will automatically appear in Key Storage.</p>
+        <form id="keyForm" class="key-form">
+          <label for="keyName">Key Name</label>
+          <input id="keyName" name="keyName" type="text" placeholder="e.g. Aincrad Main Key" required />
+
+          <label for="keyValue">Key Value</label>
+          <textarea id="keyValue" name="keyValue" rows="5" placeholder="Paste your key value" required></textarea>
+
+          <button type="submit">Upload Key</button>
+        </form>
+
+        <div id="managerList" class="keys-list"></div>
+      </section>
+    </main>
+
+    <dialog id="implementDialog">
+      <h3>What should I implement next?</h3>
+      <p>Tell me what feature you want next (search, encryption, export, etc.).</p>
+      <button id="closeDialog">Close</button>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
